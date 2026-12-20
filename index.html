@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff1f6">
+<title>第十一票 · 糟糕！我被 AI 娘包围了！｜完整版</title>
+<meta name="description" content="十个人的小组，怎么投出了十一张赞成票？从交稿前夜开始，海报怎么改，明早上台怎么答，六次主线选择都由你来做。">
+<meta property="og:title" content="第十一票 · 校园互动小说完整版">
+<meta property="og:description" content="交稿前夜，十个人的小组投出了十一张赞成票。六次主线选择，四种结局。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5590' d='M16 29Q-6 14 4 5Q10 0 16 8Q22 0 28 5Q38 14 16 29'/%3E%3C/svg%3E">
+<script>
+(() => {
+  const requested=new URLSearchParams(location.search).get('m');
+  const scene=({1:'mike',demo:'paper',5:'deep',home:'title'})[requested];
+  const preload=document.createElement('link');
+  preload.rel='preload';preload.as='image';preload.href='assets/'+(typeof scene==='string'?scene:'desk')+'.webp';
+  document.head.appendChild(preload);
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=full-2">
+</head>
+<body>
+<main id="app">
+<section id="home" hidden aria-label="主菜单">
+  <div class="cover"></div>
+  <div class="bloom"></div>
+  <div id="petals" aria-hidden="true"></div>
+  <div class="home-panel">
+    <h1><img class="logo" data-src="assets/logo.webp" alt="糟糕！我被AI娘包围了！" draggable="false"></h1>
+    <nav class="main-buttons">
+      <button class="mainbtn primary" data-action="new"><i data-icon="play"></i><span>开始游戏</span><i data-icon="arrow"></i></button>
+      <button class="mainbtn" data-action="resume" id="resume"><i data-icon="book"></i><span>继续游戏</span><i data-icon="arrow"></i></button>
+      <button class="mainbtn" data-action="quick"><i data-icon="bolt"></i><span>展台速玩</span><i data-icon="arrow"></i></button>
+      <button class="mainbtn" data-action="journal"><i data-icon="leaf"></i><span>三十日手账</span><i data-icon="arrow"></i><b id="journalCount"></b></button>
+      <button class="mainbtn" data-action="gallery"><i data-icon="image"></i><span>回忆相册</span><i data-icon="arrow"></i></button>
+    </nav>
+  </div>
+  <div class="homebar">
+    <button data-action="sound" class="round sound" title="音乐与音效" aria-label="音乐与音效"><i data-icon="sound"></i></button>
+    <button data-action="full" class="round full" title="全屏" aria-label="全屏"><i data-icon="full"></i></button>
+    <button data-action="options" class="round" title="设置" aria-label="设置"><i data-icon="gear"></i></button>
+  </div>
+  <div class="aboutbar">
+    <button data-action="listen"><i data-icon="music"></i>音乐室</button>
+    <button data-action="about"><i data-icon="heart"></i>关于作品</button>
+    <button data-action="help"><i data-icon="help"></i>玩法说明</button>
+  </div>
+</section>
+<section id="play" aria-label="剧情" hidden>
+  <div id="visuals"></div>
+  <div id="beat" aria-hidden="true"></div>
+  <button type="button" id="next-area" data-action="next" aria-label="下一句"></button>
+  <header class="hud">
+    <div class="clock"><div><small id="day"></small><b id="time"></b></div><span id="chapter"></span></div>
+    <div class="hud-right">
+      <button class="heart" data-action="status" aria-label="好感度与角色状态"><i data-icon="heart"></i><span id="heart"></span><span class="meter"><em></em></span><b id="gain"></b></button>
+      <button class="round" data-action="menu" title="菜单" aria-label="菜单"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+  <div id="script">
+    <div id="nameplate"></div>
+    <div id="text" aria-live="polite"></div><div id="advance" aria-hidden="true"></div>
+    <nav class="toolbar">
+      <button data-action="back" title="上一句"><i data-icon="back"></i>回退</button>
+      <button data-action="log"><i data-icon="log"></i>记录</button>
+      <button data-action="auto" id="auto"><i data-icon="play"></i>自动</button>
+      <button data-action="skip" id="skip"><i data-icon="skip"></i>快进</button>
+      <button data-action="save"><i data-icon="save"></i>存档</button>
+      <button data-action="load"><i data-icon="book"></i>读档</button>
+      <button data-action="hide" aria-label="隐藏对话框" title="隐藏对话框"><i data-icon="eye"></i></button>
+    </nav>
+  </div>
+  <div id="choices" hidden></div>
+  <div id="twist" hidden></div>
+  <div id="result" hidden></div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="modtitle"><header><h2 id="modtitle"></h2><button data-action="close" aria-label="关闭" class="round"><i data-icon="close"></i></button></header><div id="contents"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="audio.js"></script><script src="journal.js"></script><script src="story.js"></script><script src="game.js?v=full-2"></script>
+</body>
+</html>
+
